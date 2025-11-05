@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🌤️ Weather App</h1>
+    <p>Find out the weather instantly, anywhere in the world</p>
+  </header>
+
+  <!-- Search Box -->
+  <main>
+    <div class="search-box">
+      <form action="/weather" method="POST">
+        <input type="text" name="city" placeholder="Enter city name..." required>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <!-- Weather Card -->
+    <% if (weather) { %>
+      <div class="weather-card">
+        <h2>📍 <%= weather.city %>, <%= weather.country %></h2>
+        <h3><%= weather.temp %>°C | <%= weather.description %></h3>
+        <p>Humidity: <%= weather.humidity %>% | Wind: <%= weather.wind %> km/h</p>
+      </div>
+    <% } %>
+
+    <!-- Error Message -->
+    <% if (error) { %>
+      <div class="error">
+        <p>❌ <%= error %></p>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>
